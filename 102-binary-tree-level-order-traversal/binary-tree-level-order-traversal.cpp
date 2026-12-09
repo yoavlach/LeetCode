@@ -9,38 +9,37 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-class Solution
-{
+#include <algorithm>
+class Solution {
 public:
-    vector<vector<int>> levelOrder(TreeNode* root)
+    vector<vector<int>> levelOrder(TreeNode* root) 
     {
-        vector<vector<int>> res;
-        if(root)
-            res = getRes({ root });
-        return res;
-    }
-private:
-    vector<vector<int>> getRes(vector<TreeNode*> levelNodes)
-    {
-        vector<TreeNode*> nextLevelNodes;
-        vector<int> intLevelNodes;
-        vector<vector<int>> res;
-        vector<vector<int>> received;
-        for (TreeNode* levelNode : levelNodes)
-            intLevelNodes.push_back(levelNode->val);
-        res.push_back(intLevelNodes);
-        for (TreeNode* treeNode : levelNodes)
+        if(root == nullptr)
         {
-            if (treeNode->left)
-                nextLevelNodes.push_back(treeNode->left);
-            if (treeNode->right)
-                nextLevelNodes.push_back(treeNode->right);
+            return vector<vector<int>>(0);
         }
-        if (nextLevelNodes.size() > 0)
+
+        vector<vector<int>> result = { { root->val } };
+
+        vector<vector<int>> rightLevelResults = levelOrder(root->right);
+        vector<vector<int>> leftLevelResults = levelOrder(root->left);
+        int smallestSize = std::min(rightLevelResults.size(), leftLevelResults.size());
+        int largestSize = std::max(rightLevelResults.size(), leftLevelResults.size());
+
+        for(int i = 0; i < smallestSize; i++)
         {
-            received = getRes(nextLevelNodes);
-            res.insert(res.end(), received.begin(), received.end());
+            leftLevelResults[i].insert(leftLevelResults[i].end(), rightLevelResults[i].begin(), rightLevelResults[i].end());
+            result.push_back(leftLevelResults[i]);
         }
-        return res;
+
+        vector<vector<int>> largerVector = 
+            largestSize == rightLevelResults.size() ? rightLevelResults : leftLevelResults;
+
+        for(int i = smallestSize; i < largestSize; i++)
+        {
+            result.push_back(largerVector[i]);
+        }
+
+        return result;
     }
 };

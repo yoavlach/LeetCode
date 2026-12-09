@@ -1,28 +1,43 @@
+#include <map>
+
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        map<int, int> counter;
-        if(s.size() != t.size())
-            return false;
-        for(char i : s)
+        map<char, int> charsAndAppearances;
+
+        for(auto it : s)
         {
-            if(counter.find(i) != counter.end())
-                counter.find(i)->second++;
+            if(charsAndAppearances.find(it) != charsAndAppearances.end())
+            {
+                charsAndAppearances[it]++;
+            }
             else
-                counter[i] = 1;
+            {
+                charsAndAppearances[it] = 1;
+            }
         }
-        for(char i : t)
+
+        for(auto it : t)
         {
-            auto curr = counter.find(i);
-            if(curr == counter.end() || curr->second == 0)
+            if(charsAndAppearances.find(it) == charsAndAppearances.end())
+            {
                 return false;
-            curr->second--;
+            }
+            if(charsAndAppearances[it] == 0)
+            {
+                return false;
+            }
+            charsAndAppearances[it]--;
         }
-        for(auto i : counter)
+
+        for(auto it : charsAndAppearances)
         {
-            if(i.second != 0)
+            if(it.second != 0)
+            {
                 return false;
+            }
         }
+
         return true;
     }
 };

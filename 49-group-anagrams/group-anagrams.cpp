@@ -1,23 +1,47 @@
+#include <unordered_map>
+
 class Solution {
 public:
-    vector<vector<string>> groupAnagrams(vector<string>& strs) 
-    {
-        vector<vector<string>> anagrams;
-        vector<int> letterCounter(26);
-        map<vector<int>, vector<string>> letterCounterAndAnagrams;
-        for (const string& i : strs)
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        vector<vector<string>> groupAnagrams;
+
+        if(strs.size() == 0)
+            return groupAnagrams;
+
+        map<map<char,int>, vector<string>> stringsOfAnagrams;
+        
+        for(auto str : strs)
         {
-            fill(letterCounter.begin(), letterCounter.end(), 0);
-            for (char j : i)
-                letterCounter[j - 'a']++;
-            auto curr = letterCounterAndAnagrams.find(letterCounter);
-            if (curr != letterCounterAndAnagrams.end())
-                curr->second.push_back(i);
+            map<char,int> charCount;
+            for(char ch : str)
+            {
+                if(charCount.find(ch) != charCount.end())
+                {
+                    charCount[ch]++;
+                }
+                else
+                {
+                    charCount[ch] = 1;
+                }
+            }
+
+            if(stringsOfAnagrams.find(charCount) != stringsOfAnagrams.end())
+            {
+                stringsOfAnagrams[charCount].push_back(str);
+            }
             else
-                letterCounterAndAnagrams[letterCounter] = { i };
+            {
+                vector<string> stringsOfAnagramsValue;
+                stringsOfAnagramsValue.push_back(str);
+                stringsOfAnagrams[charCount] = stringsOfAnagramsValue;
+            }
         }
-        for (auto i : letterCounterAndAnagrams)
-            anagrams.push_back(i.second);
-        return anagrams;
+
+        for(auto it : stringsOfAnagrams)
+        {
+            groupAnagrams.push_back(it.second);
+        }
+
+        return groupAnagrams;
     }
 };

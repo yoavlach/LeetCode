@@ -1,24 +1,26 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
 class Solution {
 public:
     int maxDepth(TreeNode* root) 
     {
-        int rDepth = 1, lDepth = 1;
-        if (root)
+        if(!root)
         {
-            if (root->right)
-            {
-                rDepth = 1 + maxDepth(root->right);
-            }
-            if (root->left)
-            {
-                lDepth = 1 + maxDepth(root->left);
-            }
+            return 0;
         }
-        else
-        {
-            rDepth = 0;
-            lDepth = 0;
-        }
-        return rDepth > lDepth ? rDepth : lDepth;
+
+        int rightChildDepth = maxDepth(root->right);
+        int leftChildDepth = maxDepth(root->left);
+        int maxDepth = rightChildDepth > leftChildDepth ? rightChildDepth : leftChildDepth;
+        return 1 + maxDepth;
     }
 };

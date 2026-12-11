@@ -1,4 +1,4 @@
-#include <set>
+#include <unordered_set>
 
 class Solution 
 {
@@ -6,8 +6,8 @@ public:
     vector<vector<int>> findDifference(vector<int>& nums1, vector<int>& nums2) 
     {
         vector<vector<int>> difference = { { }, { } };
-        set<int> distinctElementsInNums1(nums1.begin(), nums1.end());
-        set<int> distinctElementsInNums2(nums2.begin(), nums2.end());
+        unordered_set<int> distinctElementsInNums1(nums1.begin(), nums1.end());
+        unordered_set<int> distinctElementsInNums2(nums2.begin(), nums2.end());
 
         for(auto distinceElement : distinctElementsInNums2)
         {

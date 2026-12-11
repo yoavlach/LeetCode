@@ -1,20 +1,23 @@
-class Solution {
+class Solution 
+{
 public:
-    string mergeAlternately(string word1, string word2)
+    string mergeAlternately(string word1, string word2) 
     {
         string merged = "";
-        int longest = word1.length() < word2.length() ? word2.length() : word1.length();
-        for (int i = 0; i < longest; i++)
+        string longestWord = word1.length() > word2.length() ? word1 : word2;
+        string shortestWord = word1.length() < word2.length() ? word1 : word2;
+        
+        for(int i = 0; i < shortestWord.length(); i++)
         {
-            if (i < word1.length())
-            {
-                merged += word1[i];
-            }
-            if (i < word2.length())
-            {
-                merged += word2[i];
-            }
+            merged += word1[i];
+            merged += word2[i];
         }
+
+        for(int i = shortestWord.length(); i < longestWord.length(); i++)
+        {
+            merged += longestWord[i];
+        }
+
         return merged;
     }
 };

@@ -1,44 +1,31 @@
-class Solution {
+#include <set>
+
+class Solution 
+{
 public:
     vector<vector<int>> findDifference(vector<int>& nums1, vector<int>& nums2) 
     {
         vector<vector<int>> difference = { { }, { } };
-        map<int, vector<bool>> numsAndAmountsOfArrs;
-        for (auto i : nums1)
+        set<int> distinctElementsInNums1(nums1.begin(), nums1.end());
+        set<int> distinctElementsInNums2(nums2.begin(), nums2.end());
+
+        for(auto distinceElement : distinctElementsInNums2)
         {
-            auto curr = numsAndAmountsOfArrs.find(i);
-            if (curr != numsAndAmountsOfArrs.end())
+            if(distinctElementsInNums1.find(distinceElement) == distinctElementsInNums1.end())
             {
-                curr->second[0] = true;
+                difference[1].push_back(distinceElement);
             }
             else
             {
-                numsAndAmountsOfArrs[i] = { true, false };
+                distinctElementsInNums1.erase(distinceElement);
             }
         }
-        for (auto i : nums2)
+
+        for(auto distinceElement : distinctElementsInNums1)
         {
-            auto curr = numsAndAmountsOfArrs.find(i);
-            if (curr != numsAndAmountsOfArrs.end())
-            {
-                curr->second[1] = true;
-            }
-            else
-            {
-                numsAndAmountsOfArrs[i] = { false, true };
-            }
+            difference[0].push_back(distinceElement);
         }
-        for (auto i : numsAndAmountsOfArrs)
-        {
-            if (i.second[0] == false)
-            {
-                difference[1].push_back(i.first);
-            }
-            if (i.second[1] == false)
-            {
-                difference[0].push_back(i.first);
-            }
-        }
+
         return difference;
     }
 };

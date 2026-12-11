@@ -1,33 +1,24 @@
-class Solution {
+#include <unordered_map>
+#include <unordered_set>
+
+class Solution 
+{
 public:
-    bool uniqueOccurrences(vector<int>& arr) {
-        map<int, int> occurrences;
-        set<int> counters;
-        bool unique = true;
-        for (auto i : arr)
+    bool uniqueOccurrences(vector<int>& arr) 
+    {
+        unordered_map<int,int> charsAndAppearances;
+
+        for(auto num : arr)
         {
-            auto curr = occurrences.find(i);
-            if (curr != occurrences.end())
-            {
-                curr->second++;
-            }
-            else
-            {
-                occurrences[i] = 1;
-            }
-        }
-        for (auto i : occurrences)
+            charsAndAppearances[num]++;
+        }    
+
+        unordered_set<int> appearancesSet;
+        for(auto it : charsAndAppearances)
         {
-            auto curr = counters.find(i.second);
-            if (curr != counters.end())
-            {
-                unique = false;
-            }
-            else
-            {
-                counters.insert(i.second);
-            }
+            appearancesSet.insert(it.second);
         }
-        return unique;
+        
+        return appearancesSet.size() == charsAndAppearances.size();
     }
-}; 
+};

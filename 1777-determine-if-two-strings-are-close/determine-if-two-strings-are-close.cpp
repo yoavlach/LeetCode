@@ -25,7 +25,7 @@ public:
         return word1AppearancesCounter == word2AppearancesCounter;
     }
 
-    unordered_map<char,int> initCharsAndAppearancesMap(string word)
+    unordered_map<char,int> initCharsAndAppearancesMap(const string& word)
     {
         unordered_map<char,int> charsAndAppearances;
         for(char ch : word)
@@ -35,7 +35,7 @@ public:
         return charsAndAppearances;
     }
 
-    unordered_map<int,int> initAppearancesCounter(unordered_map<char,int> charsAndAppearances)
+    unordered_map<int,int> initAppearancesCounter(const unordered_map<char,int>& charsAndAppearances)
     {
         unordered_map<int,int> appearancesCounter;
         for(auto it : charsAndAppearances)

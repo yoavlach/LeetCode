@@ -1,15 +1,20 @@
-class Solution {
+class Solution 
+{
 public:
     int largestAltitude(vector<int>& gain) 
     {
-        int max = 0, currGain = 0;
-        int gainSize = gain.size();
-        for(int i = 0; i < gainSize; i++)
+        int maxAltitude = 0;
+        int currentAltitude = 0;
+
+        for(auto currentGain : gain)
         {
-            currGain += gain[i];
-            if (currGain > max)
-                max = currGain;
-        }
-        return max;
+            currentAltitude += currentGain;
+            if(currentAltitude > maxAltitude)
+            {
+                maxAltitude = currentAltitude;
+            }
+        } 
+
+        return maxAltitude;
     }
 };

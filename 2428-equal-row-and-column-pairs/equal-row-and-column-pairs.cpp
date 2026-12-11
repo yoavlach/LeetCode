@@ -1,39 +1,36 @@
 class Solution 
 {
 public:
-    int equalPairs(vector<vector<int>>& grid)
+    int equalPairs(vector<vector<int>>& grid) 
     {
-        map<vector<int>, vector<int>> rowCount;
-        vector<vector<int>> currVerticalAndHorizontalRow(2);
-        int sameRowCount = 0;
-        for (int i = 0; i < grid.size(); i++)
+        vector<vector<int>> verticalGrids;
+        int n = grid.size();
+
+        for(int i = 0; i < n; i++)
         {
-            currVerticalAndHorizontalRow[0] = {};
-            currVerticalAndHorizontalRow[1] = {};
-            for (int j = 0; j < grid[i].size(); j++)
+
+            vector<int> currGrid;
+            for(int j = 0; j < n; j++)
             {
-                currVerticalAndHorizontalRow[0].push_back(grid[i][j]);
-                currVerticalAndHorizontalRow[1].push_back(grid[j][i]);
+                currGrid.push_back(grid[j][i]);
             }
-            for (int k = 0; k < currVerticalAndHorizontalRow.size(); k++)
+            verticalGrids.push_back(currGrid);
+        }
+
+        int equalPairs = 0;
+        for(int i = 0; i < n; i++)
+        {
+            //{{3,1,2,2}, {1,4,4,4}, {2,4,2,2}, {2,5,2,2}}
+            vector<int> currGrid = grid[i];
+            for(int j = 0; j < n; j++)
             {
-                auto curr = rowCount.find(currVerticalAndHorizontalRow[k]);
-                if (curr != rowCount.end())
+                if(currGrid == verticalGrids[j])
                 {
-                    curr->second[k]++;
-                }
-                else
-                {
-                    vector<int> rowAndColCount = { 0, 0 };
-                    rowAndColCount[k]++;
-                    rowCount[currVerticalAndHorizontalRow[k]]= rowAndColCount;
+                    equalPairs++;
                 }
             }
         }
-        for (auto i : rowCount)
-        {
-            sameRowCount += i.second[0] * i.second[1];
-        }
-        return sameRowCount;
+
+        return equalPairs;
     }
 };

@@ -9,33 +9,33 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-class Solution {
+class Solution 
+{
 public:
-    int goodNodes(TreeNode* root)
+    int goodNodes(TreeNode* root) 
     {
-        bool inTreeRoot = seen.size() == 0;
-        int goodNodesCounter = 0, prevPathMax = 0;
-        if (inTreeRoot)
-            currPathMax = root->val;
-        prevPathMax = currPathMax;
-        seen.insert(root);
-        for (auto i : { root->left, root->right })
+        if(!root)
         {
-            currPathMax = prevPathMax;
-            if (inTreeRoot)
-                currPathMax = root->val;
-            if (i && seen.find(i) == seen.end())
-            {
-                if (i->val >= currPathMax)
-                    currPathMax = i->val;
-                goodNodesCounter += goodNodes(i);
-            }
-        }
-        if (root->val >= prevPathMax || inTreeRoot)
-            goodNodesCounter++;
-        return goodNodesCounter;
+            return 0;
+        }    
+        int counter = 1;
+        counter += countGoodNodes(root->right, root->val);
+        counter += countGoodNodes(root->left, root->val);
+        return counter;
     }
-private:
-    set<TreeNode*> seen;
-    int currPathMax = 0;
+
+    int countGoodNodes(TreeNode* node, int max)
+    {
+        if(!node)
+        {
+            return 0;
+        }
+        if(!node->left && !node->right)
+        {
+            return node->val >= max ? 1 : 0;
+        }
+
+        int newMax = max > node->val ? max : node->val;
+        return (node->val >= max ? 1 : 0) + countGoodNodes(node->right, newMax) + countGoodNodes(node->left, newMax);
+    }
 };

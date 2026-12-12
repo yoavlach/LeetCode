@@ -1,20 +1,30 @@
+#include <stack>
+
 class Solution 
 {
 public:
-    string removeStars(string s)
+    string removeStars(string s) 
     {
-        for (int i = 0; i < s.length() - 1 && s.length() > 0; i++)
+        stack<char> noStarStack;
+        for(char ch : s)
         {
-            if (s[i + 1] == '*')
+            if(ch == '*')
             {
-                s.erase(i, 2);
-                i -= 2;
-                if (i < -1)
-                {
-                    i = -1;
-                }
+                noStarStack.pop();
+            }
+            else
+            {
+                noStarStack.push(ch);
             }
         }
+
+        s = "";
+        while(noStarStack.size() > 0)
+        {
+            s.insert(s.begin(), noStarStack.top());
+            noStarStack.pop();
+        }
+
         return s;
     }
 };
